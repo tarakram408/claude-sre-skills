@@ -17,6 +17,7 @@ English, never guess, and never change anything without saying what and why.**
 | [node-pressure-runbook](skills/node-pressure-runbook/SKILL.md) | Response runbook for DiskPressure, MemoryPressure and PIDPressure: what is filling the node, what is safe to clean, what to escalate. |
 | [openshift-virt-migration-checklist](skills/openshift-virt-migration-checklist/SKILL.md) | VMware → OpenShift Virtualization migration checklist: discovery, networking, storage, cutover waves, rollback. |
 | [etcd-health](skills/etcd-health/SKILL.md) | Health check for the etcd cluster behind the control plane: member health, leader, alarms, DB size vs quota, disk fsync. |
+| [upgrade-readiness-check](skills/upgrade-readiness-check/SKILL.md) | Checks whether a cluster or a pile of manifests is ready to update from OpenShift 4.22 to 5.0. Drives the [openshift-5-readiness](https://github.com/tarakram408/openshift-5-readiness) tool when available. |
 | [incident-writeup](skills/incident-writeup/SKILL.md) | Turns an incident into a blameless postmortem: timeline, impact, root cause, and action items a human can actually act on. |
 
 ## Install
@@ -43,11 +44,11 @@ skill loads automatically.
 ## Design principles
 
 - **Evidence before opinion.** Every skill starts by collecting the actual
-  cluster state. A summary is not evidence.
+cluster state. A summary is not evidence.
 - **Plain English out.** Findings are written for a tired human at 3 AM:
-  what is broken, how bad it is, what to do next.
+what is broken, how bad it is, what to do next.
 - **Read-only by default.** Skills diagnose and recommend. Any change is
-  proposed explicitly, with the command shown, before it is run.
+proposed explicitly, with the command shown, before it is run.
 - **No invented facts.** If a value was not observed, the skill says so.
 
 ## License
