@@ -18,6 +18,7 @@ English, never guess, and never change anything without saying what and why.**
 | [openshift-virt-migration-checklist](skills/openshift-virt-migration-checklist/SKILL.md) | VMware → OpenShift Virtualization migration checklist: discovery, networking, storage, cutover waves, rollback. |
 | [etcd-health](skills/etcd-health/SKILL.md) | Health check for the etcd cluster behind the control plane: member health, leader, alarms, DB size vs quota, disk fsync. |
 | [upgrade-readiness-check](skills/upgrade-readiness-check/SKILL.md) | Checks whether a cluster or a pile of manifests is ready to update from OpenShift 4.22 to 5.0. Drives the [openshift-5-readiness](https://github.com/tarakram408/openshift-5-readiness) tool when available. |
+| [cert-expiry-check](skills/cert-expiry-check/SKILL.md) | Finds TLS certificates expired or expiring soon — cert-manager, routes/ingresses, TLS secrets, and what clients actually see — sorted by urgency with an owner for each renewal. |
 | [incident-writeup](skills/incident-writeup/SKILL.md) | Turns an incident into a blameless postmortem: timeline, impact, root cause, and action items a human can actually act on. |
 
 ## Install
