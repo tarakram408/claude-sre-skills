@@ -23,6 +23,41 @@ English, never guess, and never change anything without saying what and why.**
 | [backup-restore-drill](skills/backup-restore-drill/SKILL.md) | Prove backups can actually be restored: inventory, isolated timed restore, data verification, and an honest RPO/RTO verdict. |
 | [incident-writeup](skills/incident-writeup/SKILL.md) | Turns an incident into a blameless postmortem: timeline, impact, root cause, and action items a human can actually act on. |
 
+## Which skill do I need?
+
+Start from the situation, not the tool:
+
+| Situation | Start with |
+|---|---|
+| "Is the cluster OK?" — routine check, handover, or before a change | [cluster-health-check](skills/cluster-health-check/SKILL.md) |
+| One workload keeps restarting, won't pull its image, or was OOMKilled | [pod-crash-triage](skills/pod-crash-triage/SKILL.md) |
+| A node reports DiskPressure, MemoryPressure, or PIDPressure, or pods are being evicted | [node-pressure-runbook](skills/node-pressure-runbook/SKILL.md) |
+| The API is slow, writes time out, or you suspect the control plane itself | [etcd-health](skills/etcd-health/SKILL.md) |
+| Planning the OpenShift 4.22 → 5.0 update | [upgrade-readiness-check](skills/upgrade-readiness-check/SKILL.md) |
+| A certificate expired, or you want to know what expires next | [cert-expiry-check](skills/cert-expiry-check/SKILL.md) |
+| A Helm install or upgrade failed, or a release is stuck in a pending state | [helm-release-triage](skills/helm-release-triage/SKILL.md) |
+| You have backups but have never proved a restore works | [backup-restore-drill](skills/backup-restore-drill/SKILL.md) |
+| Moving VMs from VMware to OpenShift Virtualization | [openshift-virt-migration-checklist](skills/openshift-virt-migration-checklist/SKILL.md) |
+| The incident is over and needs a postmortem | [incident-writeup](skills/incident-writeup/SKILL.md) |
+
+When two skills seem to fit:
+
+- **Broad vs. deep.** cluster-health-check is the wide sweep. When it flags
+  one area — a crashing pod, a pressured node, a sick etcd — switch to that
+  area's skill for the deep dive instead of re-running the sweep.
+- **Helm vs. pod.** If the failure started with a `helm upgrade` or
+  `helm install`, start with helm-release-triage even if the symptom is a
+  crashing pod: the release record says what changed. If nothing was
+  deployed recently, start with pod-crash-triage.
+- **Before a big change, prove the way back.** Run backup-restore-drill
+  before an upgrade or a migration wave, not after: upgrade-readiness-check
+  and openshift-virt-migration-checklist both assume a restore path exists,
+  and the drill is how you know it does.
+- **Write it up while it is fresh.** incident-writeup works best fed with
+  the evidence the other skills collected during the incident — timelines,
+  command output, and verdicts — rather than reconstructed from memory days
+  later.
+
 ## Install
 
 Copy the skill folders you want into your agent's skills directory.
