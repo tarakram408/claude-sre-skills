@@ -21,6 +21,7 @@ English, never guess, and never change anything without saying what and why.**
 | [cert-expiry-check](skills/cert-expiry-check/SKILL.md) | Finds TLS certificates expired or expiring soon — cert-manager, routes/ingresses, TLS secrets, and what clients actually see — sorted by urgency with an owner for each renewal. |
 | [helm-release-triage](skills/helm-release-triage/SKILL.md) | Diagnose failed or stuck Helm releases: pending states, hook failures, immutable fields, values drift, and safe rollback decisions. |
 | [backup-restore-drill](skills/backup-restore-drill/SKILL.md) | Prove backups can actually be restored: inventory, isolated timed restore, data verification, and an honest RPO/RTO verdict. |
+| [route-ingress-triage](skills/route-ingress-triage/SKILL.md) | Diagnose why a Route or Ingress is not serving: DNS, admission (`HostAlreadyClaimed`), empty endpoints, port and TLS-termination mismatches — layer by layer, outside in. |
 | [incident-writeup](skills/incident-writeup/SKILL.md) | Turns an incident into a blameless postmortem: timeline, impact, root cause, and action items a human can actually act on. |
 
 ## Which skill do I need?
@@ -37,6 +38,7 @@ Start from the situation, not the tool:
 | A certificate expired, or you want to know what expires next | [cert-expiry-check](skills/cert-expiry-check/SKILL.md) |
 | A Helm install or upgrade failed, or a release is stuck in a pending state | [helm-release-triage](skills/helm-release-triage/SKILL.md) |
 | You have backups but have never proved a restore works | [backup-restore-drill](skills/backup-restore-drill/SKILL.md) |
+| Users cannot reach the app through its route/ingress hostname, or get a 503 | [route-ingress-triage](skills/route-ingress-triage/SKILL.md) |
 | Moving VMs from VMware to OpenShift Virtualization | [openshift-virt-migration-checklist](skills/openshift-virt-migration-checklist/SKILL.md) |
 | The incident is over and needs a postmortem | [incident-writeup](skills/incident-writeup/SKILL.md) |
 
