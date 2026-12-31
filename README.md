@@ -14,6 +14,7 @@ English, never guess, and never change anything without saying what and why.**
 |---|---|
 | [cluster-health-check](skills/cluster-health-check/SKILL.md) | Full cluster health report — nodes, pods, operators, deployments — as OK / WARN / FAIL in plain English. Drives the [openshift-doctor](https://github.com/tarakram408/openshift-doctor) tool when available. |
 | [pod-crash-triage](skills/pod-crash-triage/SKILL.md) | Systematic diagnosis of CrashLoopBackOff, ImagePullBackOff, OOMKilled and restart loops: evidence order, likely causes, safe next steps. |
+| [pending-pod-triage](skills/pending-pod-triage/SKILL.md) | Diagnose a pod stuck in Pending that never starts: FailedScheduling events, insufficient CPU/memory requests, untolerated taints, affinity/topology constraints, unbound PVCs, and namespace quota. |
 | [node-pressure-runbook](skills/node-pressure-runbook/SKILL.md) | Response runbook for DiskPressure, MemoryPressure and PIDPressure: what is filling the node, what is safe to clean, what to escalate. |
 | [openshift-virt-migration-checklist](skills/openshift-virt-migration-checklist/SKILL.md) | VMware → OpenShift Virtualization migration checklist: discovery, networking, storage, cutover waves, rollback. |
 | [etcd-health](skills/etcd-health/SKILL.md) | Health check for the etcd cluster behind the control plane: member health, leader, alarms, DB size vs quota, disk fsync. |
@@ -32,6 +33,7 @@ Start from the situation, not the tool:
 |---|---|
 | "Is the cluster OK?" — routine check, handover, or before a change | [cluster-health-check](skills/cluster-health-check/SKILL.md) |
 | One workload keeps restarting, won't pull its image, or was OOMKilled | [pod-crash-triage](skills/pod-crash-triage/SKILL.md) |
+| A pod sits in Pending with no node assigned, or a rollout stalls on unschedulable pods | [pending-pod-triage](skills/pending-pod-triage/SKILL.md) |
 | A node reports DiskPressure, MemoryPressure, or PIDPressure, or pods are being evicted | [node-pressure-runbook](skills/node-pressure-runbook/SKILL.md) |
 | The API is slow, writes time out, or you suspect the control plane itself | [etcd-health](skills/etcd-health/SKILL.md) |
 | Planning the OpenShift 4.22 → 5.0 update | [upgrade-readiness-check](skills/upgrade-readiness-check/SKILL.md) |
